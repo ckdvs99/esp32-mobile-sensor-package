@@ -1,0 +1,19 @@
+# Credentials
+arduino_secrets.h
+.env
+
+# Arduino build output
+build/
+*.bin
+*.elf
+*.hex
+
+# draw.io backups
+.$*.bkp
+*.bkp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
