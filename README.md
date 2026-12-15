@@ -1,6 +1,6 @@
 # ESP32 mobile sensor package
 
-The final project for CDA 6316 (Embedded Systems) at Florida Atlantic University, summer 2024. This was graduate coursework at FAU; I took the course after the MS in Artificial Intelligence, during the PhD in Data Science and Analytics.
+The final project for CDA 6316 (Embedded Systems) at Florida Atlantic University, summer 2024. This was graduate coursework at FAU.
 
 ![Breadboard prototype](docs/prototype_breadboard.jpg)
 
@@ -56,6 +56,7 @@ The report states that the prototype met all of its requirements, and gives thes
 - **Display shows less than the report says.** The OLED shows Wi-Fi and cloud status, position, date and time. Temperature, humidity, pressure and acceleration go to the cloud or serial only.
 - `updateCloudProperties()` is defined but never called, and the 2-second block calls `checkCloudConnection()` on top of the 15-second check.
 - If the OLED or the BMP180 is missing at start-up, the sketch stops in an endless loop with no message.
+- The report was written on the course's report template. A few of the template's own prompts and two broken table-of-contents entries are still in it.
 - The sketch has not been rebuilt or flashed for this repository.
 - The mid-term sketch from the same course is not included because most of it is the instructor's starter code.
 
