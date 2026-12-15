@@ -32,6 +32,16 @@ The firmware in `firmware/mobile_sensor_package/` runs one loop:
 
 ## Results
 
+The device worked as built. It was bound to Arduino IoT Cloud, connected over Wi-Fi and published live readings, which were viewed on a phone in two ways:
+
+| Cloud dashboard on the phone | Device status screen | Android app |
+|---|---|---|
+| ![Cloud dashboard](docs/cloud_dashboard.png) | ![Device connected](docs/device_cloud_connected.jpg) | ![Android app](docs/android_app_screenshot.png) |
+
+- **Cloud dashboard:** a frame from the submission video of the "Remote Sensor Package" dashboard in Arduino's IoT Remote app, showing live temperature, humidity and pressure.
+- **Device status screen:** a frame from the submission video of the running device, with Wi-Fi and cloud both connected and a GPS fix.
+- **Android app:** a simple app I built that connects to the device (named `ESP32_Sensor`) and shows temperature, humidity, pressure, acceleration and location.
+
 The report states that the prototype met all of its requirements, and gives these figures. They are the report's own; no measurement logs survive to check them against.
 
 - Wi-Fi connection in 4.5 seconds on average.
@@ -50,9 +60,9 @@ The report states that the prototype met all of its requirements, and gives thes
 ## Provenance and known issues
 
 - The sketch is the one exported from the Arduino Cloud editor on the day the project was submitted (6 June 2024). The only change is in `thingProperties.h`, where the real device ID was replaced with `YOUR_DEVICE_ID`. No Wi-Fi or device credentials were in the export.
-- **Two designs.** The proposal, the block diagram and the flowchart describe a phone app talking to the device over Bluetooth. The submitted firmware uses Wi-Fi and Arduino IoT Cloud instead. The Bluetooth firmware and the phone app are not in this repository; no copy of them was found. The prototype photo shows that earlier firmware, whose screen layout differs from the one in this sketch.
-- **Photo edited.** The GPS coordinates on the OLED screen in `docs/prototype_breadboard.jpg` were blanked out.
-- **Accelerometer never reaches the cloud.** `onAccelerationChange()` only prints to serial; the `acceleration` property is never assigned. The values are raw ADC readings divided by 4096, not g.
+- **Two firmware builds.** The firmware here is the submitted Wi-Fi and Arduino IoT Cloud build. The Android app worked with a different build that sends readings straight to the phone, as the proposal, block diagram and flowchart describe. That build and the app's source are not in this repository; no copy of them was found. The breadboard photo at the top shows that build, whose screen layout differs from the one in this sketch.
+- **Images edited.** GPS coordinates were blanked out in the breadboard photo, the device status frame and the Android app screenshot. The dashboard frame was cropped to leave out the map.
+- **Accelerometer never reaches the cloud.** `onAccelerationChange()` only prints to serial; the `acceleration` property is never assigned, and the dashboard's acceleration panel shows no data. The values are raw ADC readings divided by 4096, not g.
 - **Display shows less than the report says.** The OLED shows Wi-Fi and cloud status, position, date and time. Temperature, humidity, pressure and acceleration go to the cloud or serial only.
 - `updateCloudProperties()` is defined but never called, and the 2-second block calls `checkCloudConnection()` on top of the 15-second check.
 - If the OLED or the BMP180 is missing at start-up, the sketch stops in an endless loop with no message.
