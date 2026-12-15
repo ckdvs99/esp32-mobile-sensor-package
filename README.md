@@ -60,14 +60,14 @@ The report states that the prototype met all of its requirements, and gives thes
 ## Provenance and known issues
 
 - The sketch is the one exported from the Arduino Cloud editor on the day the project was submitted (6 June 2024). The only change is in `thingProperties.h`, where the real device ID was replaced with `YOUR_DEVICE_ID`. No Wi-Fi or device credentials were in the export.
-- **Two firmware builds.** The firmware here is the submitted Wi-Fi and Arduino IoT Cloud build. The Android app worked with a different build that sends readings straight to the phone, as the proposal, block diagram and flowchart describe. That build and the app's source are not in this repository; no copy of them was found. The breadboard photo at the top shows that build, whose screen layout differs from the one in this sketch.
+- **Two firmware builds.** `firmware/mobile_sensor_package/` is the submitted Wi-Fi and Arduino IoT Cloud build. `firmware/bluetooth_sensor_package/` is the earlier build that the Android app talked to: it shows all readings on the OLED and sends them as text lines over Bluetooth serial under the device name `ESP32_Sensor`, as the proposal, block diagram and flowchart describe. It was recovered unchanged from the Arduino Cloud account (sketch `CDA6316_Final_Project`, last modified 4 June 2024). The breadboard photo at the top shows this build. Its location does not come from the GPS module: `setup()` feeds TinyGPS++ the library's sample NMEA sentences, so the position it reports is the sample's. The Android app's source is not in this repository; no copy of it was found.
 - **Images edited.** GPS coordinates were blanked out in the breadboard photo, the device status frame and the Android app screenshot. The dashboard frame was cropped to leave out the map.
 - **Accelerometer never reaches the cloud.** `onAccelerationChange()` only prints to serial; the `acceleration` property is never assigned, and the dashboard's acceleration panel shows no data. The values are raw ADC readings divided by 4096, not g.
 - **Display shows less than the report says.** The OLED shows Wi-Fi and cloud status, position, date and time. Temperature, humidity, pressure and acceleration go to the cloud or serial only.
 - `updateCloudProperties()` is defined but never called, and the 2-second block calls `checkCloudConnection()` on top of the 15-second check.
 - If the OLED or the BMP180 is missing at start-up, the sketch stops in an endless loop with no message.
 - The report was written on the course's report template. A few of the template's own prompts and two broken table-of-contents entries are still in it.
-- The sketch has not been rebuilt or flashed for this repository.
+- Neither sketch has been rebuilt or flashed for this repository.
 - The mid-term sketch from the same course is not included because most of it is the instructor's starter code.
 
 ## Licence
